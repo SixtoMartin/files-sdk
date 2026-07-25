@@ -5,15 +5,17 @@ import {
   Dropzone,
   DropzoneContent,
   DropzoneEmptyState,
+  DropzoneError,
 } from "@/registry/files-sdk/dropzone/dropzone";
 
 const Example = () => {
   const files = demoFiles;
 
   return (
-    <Dropzone accept="image/*" files={files} prefix="demo/">
-      <DropzoneEmptyState />
+    <Dropzone accept="image/*" files={files} maxFiles={3} prefix="demo/">
       <DropzoneContent />
+      <DropzoneEmptyState />
+      <DropzoneError />
     </Dropzone>
   );
 };
